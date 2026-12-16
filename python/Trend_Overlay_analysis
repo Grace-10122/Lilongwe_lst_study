@@ -40,7 +40,7 @@
       "metadata": {
         "id": "ne8bXqwy30Ld"
       },
-      "execution_count": 41,
+      "execution_count": null,
       "outputs": [],
       "source": [
         "!pip install -q pymannkendall rioxarray earthengine-api geopandas"
@@ -61,7 +61,7 @@
         "outputId": "ed86c4dc-b3de-49d3-9b46-57c004da80dc"
       },
       "id": "G1Trpc6Y4Uj3",
-      "execution_count": 42,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -81,7 +81,7 @@
         "id": "LD5nnNUW30Ld",
         "outputId": "b73315a2-c87d-4d58-8992-dcb999da9b3b"
       },
-      "execution_count": 43,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -277,7 +277,7 @@
         "id": "HsB-T5vp30Le",
         "outputId": "9d53da0d-753b-43d1-eca8-aac45467a04b"
       },
-      "execution_count": 44,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -345,7 +345,7 @@
         "id": "FQ4Yby9D30Le",
         "outputId": "2a91af35-d35c-401c-bd0a-0ffeaadda827"
       },
-      "execution_count": 45,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -438,7 +438,7 @@
         "id": "fUAhLW1230Lf",
         "outputId": "74fbd2ad-77eb-4240-902b-6395795489e0"
       },
-      "execution_count": 46,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -541,7 +541,7 @@
         "id": "KURyMc-s30Lf",
         "outputId": "569cd064-da97-42a0-be22-89e6ed273921"
       },
-      "execution_count": 47,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "display_data",
@@ -710,7 +710,7 @@
         "outputId": "6d15289e-4b62-4420-a063-0c14f4e8d1d8"
       },
       "id": "jqkZjZJk_CA9",
-      "execution_count": 48,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "display_data",
@@ -739,7 +739,7 @@
       "metadata": {
         "id": "4zy7gX4a30Lg"
       },
-      "execution_count": 49,
+      "execution_count": null,
       "outputs": [],
       "source": [
         "# 2.1 FUNCTIONS (same Mann–Kendall method as the NDVI notebook)\n",
@@ -831,7 +831,7 @@
         "id": "ZjyXjPwI30Lg",
         "outputId": "d54f2d61-8137-4981-cccf-6b8226e99b64"
       },
-      "execution_count": 50,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -941,7 +941,7 @@
         "id": "A3Vm7Tbe30Lg",
         "outputId": "e2209194-07e6-48f3-c3db-8b2879d1f667"
       },
-      "execution_count": 51,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1094,7 +1094,7 @@
         "outputId": "3a8394dc-decc-4d9d-931c-6b6b7966aa0a"
       },
       "id": "QsfwS1tGNuFM",
-      "execution_count": 52,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "display_data",
@@ -1161,7 +1161,7 @@
         "outputId": "3a62dc4f-e497-423d-840a-5393fdd23295"
       },
       "id": "enQsZJrSTfFU",
-      "execution_count": 53,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1220,7 +1220,7 @@
         "outputId": "bed8ac51-31f2-4b0d-b02a-947020483b23"
       },
       "id": "eATwgRK9ThiU",
-      "execution_count": 54,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1313,7 +1313,7 @@
         "outputId": "820cc259-9d0a-49f7-a43a-03c997f03cfa"
       },
       "id": "g2EAQKSKQlqc",
-      "execution_count": 55,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1355,6 +1355,49 @@
     },
     {
       "cell_type": "code",
+      "source": [
+        "# 3.4 PRINT THE REMAINING OVERLAY COLUMNS\n",
+        "pd.set_option(\"display.width\", 250)\n",
+        "cols = [\"Class\", \"3-criteria hotspots (km²)\", \"Share of 3-criteria hotspots (%)\",\n",
+        "        \"Share of 2-criteria hotspots (%)\", \"Class area that is a 3-criteria hotspot (%)\",\n",
+        "        \"NDVI decrease (km²)\", \"NDVI increase (km²)\"]\n",
+        "print(overlay[cols].round(2).to_string(index=False))\n",
+        "\n",
+        "print(f\"\\nTotals: 3-criteria {overlay['3-criteria hotspots (km²)'].sum():.1f} km² | \"\n",
+        "      f\"NDVI decrease {overlay['NDVI decrease (km²)'].sum():.1f} km² | \"\n",
+        "      f\"NDVI increase {overlay['NDVI increase (km²)'].sum():.1f} km²\")"
+      ],
+      "metadata": {
+        "id": "PNWwcPAHZjpU",
+        "outputId": "131e0b6f-3268-41d2-9ec7-adbdd5d8db57",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "id": "PNWwcPAHZjpU",
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "                   Class  3-criteria hotspots (km²)  Share of 3-criteria hotspots (%)  Share of 2-criteria hotspots (%)  Class area that is a 3-criteria hotspot (%)  NDVI decrease (km²)  NDVI increase (km²)\n",
+            "                Cropland                     532.94                             97.08                             96.83                                        13.78                31.16                12.66\n",
+            "               Grassland                      15.19                              2.77                              2.93                                         1.54                11.52                12.10\n",
+            "               Shrubland                       0.49                              0.09                              0.11                                         0.07                12.91                 7.12\n",
+            "              Tree cover                       0.00                              0.00                              0.00                                         0.00                 6.52                 3.62\n",
+            "                Built-up                       0.31                              0.06                              0.12                                         0.12                 8.18                 3.44\n",
+            "      Herbaceous wetland                       0.00                              0.00                              0.00                                         0.02                 0.01                 0.09\n",
+            "Bare / sparse vegetation                       0.04                              0.01                              0.01                                         0.63                 0.21                 0.03\n",
+            "         Permanent water                       0.00                              0.00                              0.00                                         0.00                 0.08                 0.00\n",
+            "\n",
+            "Totals: 3-criteria 549.0 km² | NDVI decrease 70.6 km² | NDVI increase 39.1 km²\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
       "metadata": {
         "colab": {
           "base_uri": "https://localhost:8080/",
@@ -1363,7 +1406,7 @@
         "id": "7eNyOuw-30Lg",
         "outputId": "57ebf732-e7a7-4335-9318-b87456f42229"
       },
-      "execution_count": 38,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "display_data",
